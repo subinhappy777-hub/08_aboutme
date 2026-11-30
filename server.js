@@ -111,7 +111,7 @@ app.post("/api/passkeys/register/options", async (req, res) => {
       rpName, rpID, userID: Buffer.from(user.id), userName: user.username, userDisplayName: user.display_name,
       attestationType: "none", timeout: challengeTtl,
       excludeCredentials: credentials.map(c => ({ id: c.credential_id, transports: c.transports })),
-      authenticatorSelection: { residentKey: "required", userVerification: "required" },
+      authenticatorSelection: { authenticatorAttachment: "platform", residentKey: "required", userVerification: "required" },
     });
     res.json({ challengeId: await addChallenge(user, "registration", options.challenge), options });
   } catch (error) { console.error("registration_options_failed", error.message); fail(res, 500, "registration_options_failed"); }
