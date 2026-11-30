@@ -197,6 +197,9 @@ app.post("/api/logout", auth, async (req, res) => {
   catch (error) { console.error("logout_failed", error.message); fail(res, 503, "logout_unavailable"); }
 });
 
+// Serve the public introduction page at the site's root URL in production.
+app.get("/", (_req, res) => res.redirect(302, "/index.html"));
+
 // Vercel serves /public files itself. Keep Express static serving for local development.
 if (!process.env.VERCEL) app.use(express.static(publicDir, { index: "index.html", dotfiles: "deny", etag: false, lastModified: false }));
 app.use((req, res) => req.path.startsWith("/api/") ? fail(res, 404, "not_found") : res.status(404).send("페이지를 찾을 수 없습니다."));
@@ -208,3 +211,4 @@ if (!process.env.VERCEL) {
   setInterval(() => cleanExpiredRows().catch(error => console.error("cleanup_failed", error.message)), 60000).unref();
   app.listen(port, "0.0.0.0", () => console.log(`About-me server listening on ${port} at ${origin}`));
 }
+
